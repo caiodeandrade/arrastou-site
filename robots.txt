@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://arrastou.com.br/sitemap.xml
