@@ -1,0 +1,3 @@
+# app-ads.txt do Arrastou
+# Preencher com a linha do AdMob quando a conta existir, no formato:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

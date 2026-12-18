@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arrastou · Limpa a galeria no arrasto</title>
+  <meta name="description" content="Arrastou pro lado, sumiu da galeria. Revise suas fotos uma a uma, apague o que não faz falta e libere espaço. Suas fotos nunca saem do celular.">
+  <meta name="theme-color" content="#6C3BFF">
+  <meta property="og:title" content="Arrastou · Arrastou, limpou.">
+  <meta property="og:description" content="Limpa a galeria do celular no arrasto. Suas fotos nunca saem do aparelho.">
+  <meta property="og:image" content="assets/icon.png">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Carregamento: contador + marca montando -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span class="loader__card loader__card--back"></span>
+      <span class="loader__card loader__card--front"></span>
+      <svg class="loader__arrow" viewBox="0 0 128 128"><path d="M90 102H40M51 91 40 102l11 11"/></svg>
+    </div>
+    <div class="loader__count"><span data-count>0</span></div>
+    <div class="loader__word">Arrastou</div>
+  </div>
+
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__label">arrasta</span></div>
+
+  <header class="header">
+    <a class="logo" href="./" aria-label="Arrastou, início">
+      <svg class="logo__mark" viewBox="0 0 128 128" aria-hidden="true">
+        <rect x="54" y="22" width="44" height="58" rx="8" fill="currentColor" opacity=".45"/>
+        <rect x="36" y="23" width="44" height="58" rx="8" fill="currentColor" transform="rotate(-15 58 52)"/>
+        <path d="M90 102H40M51 91 40 102l11 11" fill="none" stroke="#C6F432" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Arrastou</span>
+    </a>
+    <nav class="header__nav" aria-label="Principal">
+      <a class="pill pill--ghost" href="#como-funciona">Como funciona</a>
+      <a class="pill pill--ghost" href="#privacidade">Privacidade</a>
+      <a class="pill pill--dark magnetic" href="#baixar"><span>Baixar</span><i class="pill__dot"></i></a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- Abertura: título + pilha de cards que dá pra arrastar -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow reveal-up">App de limpeza de galeria · iPhone e Android</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Arrastou,</span></span>
+          <span class="line line--accent"><span>limpou.</span></span>
+        </h1>
+        <p class="hero__lead reveal-up">Revise a galeria uma foto por vez. Pro lado esquerdo, vai pra fila de exclusão. Pro direito, fica. No fim, um toque e o espaço volta pro seu celular.</p>
+        <div class="hero__actions reveal-up">
+          <a class="store magnetic" href="#baixar"><span class="store__small">Em breve na</span><span class="store__big">App Store</span></a>
+          <a class="store magnetic" href="#baixar"><span class="store__small">Em breve no</span><span class="store__big">Google Play</span></a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="phone" data-cursor="arrasta">
+          <div class="phone__screen">
+            <div class="phone__top">
+              <span class="phone__stat"><b data-freed>0</b> MB liberados</span>
+              <span class="phone__bin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><b data-marked>0</b></span>
+            </div>
+            <div class="deck" data-deck aria-label="Demonstração: arraste os cards para os lados" role="group"></div>
+            <div class="phone__actions">
+              <button class="round round--delete" data-swipe="left" aria-label="Apagar esta"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+              <button class="round round--undo" data-undo aria-label="Desfazer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+              <button class="round round--keep" data-swipe="right" aria-label="Manter esta"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="hero__hint"><span class="hint-arrow">←</span> arrasta aí, é de verdade <span class="hint-arrow">→</span></p>
+      </div>
+
+      <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- Faixa que corre com a rolagem -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track" data-marquee>
+        <span>Arrasta</span><em>✦</em><span class="outline">Apaga</span><em>✦</em><span>Libera</span><em>✦</em><span class="outline">Respira</span><em>✦</em>
+        <span>Arrasta</span><em>✦</em><span class="outline">Apaga</span><em>✦</em><span>Libera</span><em>✦</em><span class="outline">Respira</span><em>✦</em>
+      </div>
+    </section>
+
+    <!-- Manifesto com palavras que acendem conforme a rolagem -->
+    <section class="manifesto">
+      <p class="manifesto__text" data-words>Sua galeria tem 14 prints do mesmo boleto, a foto do teto que saiu sem querer e aquele meme de 2019. Ninguém tem tempo de garimpar isso tudo. Então a gente fez virar um jogo de arrastar.</p>
+    </section>
+
+    <!-- Como funciona: tela fixa, passos trocam com a rolagem -->
+    <section class="how" id="como-funciona" data-how>
+      <div class="how__sticky">
+        <svg class="how__path" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+          <path data-draw d="M-40 620 C 220 760, 360 160, 620 260 S 980 720, 1240 140"/>
+        </svg>
+        <div class="how__inner">
+          <div class="how__steps">
+            <p class="eyebrow">Como funciona</p>
+            <ol>
+              <li class="step is-active" data-step="0">
+                <span class="step__n">01</span>
+                <h2>Arrasta pra esquerda</h2>
+                <p>A foto vai pra fila de exclusão. Nada some ainda: dá pra desfazer na hora ou tirar da fila depois.</p>
+              </li>
+              <li class="step" data-step="1">
+                <span class="step__n">02</span>
+                <h2>Arrasta pra direita</h2>
+                <p>Ficou. O app lembra o que você já revisou e não pergunta de novo.</p>
+              </li>
+              <li class="step" data-step="2">
+                <span class="step__n">03</span>
+                <h2>Um toque, tudo some</h2>
+                <p>Na fila você confere as escolhidas e apaga todas de uma vez. O app mostra quanto espaço voltou.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="how__visual">
+            <div class="mini" data-mini>
+              <div class="mini__card" style="--i:2"></div>
+              <div class="mini__card" style="--i:1"></div>
+              <div class="mini__card" style="--i:0"></div>
+              <div class="mini__queue">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="mini__done"><b data-how-count>0</b><small>MB de volta</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="how__progress"><span data-how-bar></span></div>
+      </div>
+    </section>
+
+    <!-- Números -->
+    <section class="numbers">
+      <div class="numbers__grid">
+        <div class="num reveal-up"><b data-countup="0">0</b><span>fotos enviadas pra nuvem</span></div>
+        <div class="num reveal-up"><b data-countup="1">0</b><span>toque pra apagar a fila inteira</span></div>
+        <div class="num reveal-up"><b data-countup="30">0</b><span>dias na lixeira do iPhone, pra se arrepender com calma</span></div>
+      </div>
+    </section>
+
+    <!-- Privacidade: bloco escuro que cresce com a rolagem -->
+    <section class="privacy" id="privacidade">
+      <div class="privacy__panel" data-grow>
+        <div class="privacy__lock" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="8"/><path class="shackle" d="M20 28v-8a12 12 0 0 1 24 0v8"/></svg>
+        </div>
+        <h2 class="privacy__title">
+          <span class="line"><span>Suas fotos nunca</span></span>
+          <span class="line"><span>saem do celular.</span></span>
+        </h2>
+        <div class="privacy__cols">
+          <p class="reveal-up">Tudo acontece no aparelho. Sem conta, sem login, sem upload, sem nuvem nossa.</p>
+          <p class="reveal-up">O app é grátis com anúncios do Google, sempre <strong>não personalizados</strong>. O anúncio nunca vê suas fotos.</p>
+          <p class="reveal-up">Não curte anúncio? <strong>R$ 4,90, uma vez só</strong>, e eles somem pra sempre.</p>
+        </div>
+        <a class="pill pill--lime magnetic" href="privacidade.html"><span>Ler a política de privacidade</span><i class="pill__dot"></i></a>
+      </div>
+    </section>
+
+    <!-- Chamada final: palavras que se juntam -->
+    <section class="cta" id="baixar" data-cta>
+      <div class="cta__words" aria-hidden="true">
+        <span class="cta__left">Baixa</span>
+        <span class="cta__right">aí</span>
+      </div>
+      <h2 class="sr-only">Baixe o Arrastou</h2>
+      <p class="cta__lead reveal-up">Chegando na App Store e no Google Play. Grátis.</p>
+      <div class="hero__actions cta__actions reveal-up">
+        <span class="store store--big magnetic"><span class="store__small">Em breve na</span><span class="store__big">App Store</span></span>
+        <span class="store store--big magnetic"><span class="store__small">Em breve no</span><span class="store__big">Google Play</span></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="footer__word">Arrastou</span>
+      <span class="footer__tag">Arrastou, limpou.</span>
+    </div>
+    <nav class="footer__links" aria-label="Rodapé">
+      <a href="privacidade.html">Privacidade</a>
+      <a href="suporte.html">Suporte</a>
+      <a href="termos.html">Termos</a>
+    </nav>
+    <p class="footer__small">© <span data-year>2026</span> Arrastou. Feito no Brasil.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
