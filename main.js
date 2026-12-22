@@ -26,22 +26,12 @@
     document.body.classList.remove("is-loading");
     $$(".hero .hero__title, .hero .reveal-up").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), 120 + i * 90));
   };
+  // O movimento é todo em CSS; aqui só o momento de soltar a página e de tirar a abertura.
+  const LOADER = { startPage: 850, end: 1400 };
   if (loader && !reduceMotion && !sessionStorage.getItem("arrastou.loaded")) {
-    const countEl = $("[data-count]", loader);
-    const duration = 1700;
-    const t0 = performance.now();
-    const tick = (now) => {
-      const t = clamp((now - t0) / duration);
-      countEl.textContent = Math.round(easeOut(t) * 100);
-      if (t < 1) return requestAnimationFrame(tick);
-      setTimeout(() => {
-        loader.classList.add("is-done");
-        sessionStorage.setItem("arrastou.loaded", "1");
-        startPage();
-        setTimeout(() => loader.remove(), 1200);
-      }, 250);
-    };
-    requestAnimationFrame(tick);
+    sessionStorage.setItem("arrastou.loaded", "1");
+    setTimeout(startPage, LOADER.startPage);
+    setTimeout(() => loader.remove(), LOADER.end);
   } else {
     loader && loader.remove();
     requestAnimationFrame(startPage);

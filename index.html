@@ -24,13 +24,15 @@
 
   <!-- Carregamento: contador + marca montando -->
   <div class="loader" aria-hidden="true">
-    <div class="loader__mark">
-      <span class="loader__card loader__card--back"></span>
-      <span class="loader__card loader__card--front"></span>
-      <svg class="loader__arrow" viewBox="0 0 128 128"><path d="M90 102H40M51 91 40 102l11 11"/></svg>
+    <div class="loader__sheet loader__sheet--lime"></div>
+    <div class="loader__sheet loader__sheet--night">
+      <div class="loader__mark">
+        <span class="loader__card loader__card--back"></span>
+        <span class="loader__card loader__card--front"></span>
+        <svg class="loader__arrow" viewBox="0 0 128 128"><path d="M90 102H40M51 91 40 102l11 11"/></svg>
+      </div>
+      <div class="loader__word"><span>Arrastou</span></div>
     </div>
-    <div class="loader__count"><span data-count>0</span></div>
-    <div class="loader__word">Arrastou</div>
   </div>
 
   <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__label">arrasta</span></div>
